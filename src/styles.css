@@ -431,6 +431,7 @@ section {
   width: 88px;
   height: auto;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .contact-grid {

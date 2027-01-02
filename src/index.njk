@@ -1,0 +1,26 @@
+---
+layout: base.njk
+section: home
+---
+<header class="hero">
+  <p class="eyebrow">logancodes.dev</p>
+  <h1>Things I've built</h1>
+  <p class="lead hero-lead">
+    I'm Logan Miller, a software engineer who loves working in automation and solving complex problems — and documenting the technical and creative projects along the way.
+  </p>
+  <p class="hero-action"><a href="/about/">More about me →</a></p>
+</header>
+
+<section id="projects" aria-labelledby="projects-heading">
+  <div class="section-heading">
+    <h2 id="projects-heading">Featured Projects</h2>
+    <a class="section-link" href="/projects/">View all projects →</a>
+  </div>
+  <div class="grid">
+    {% for project in collections.projects | sort(attribute="data.year") | reverse %}
+    {% if project.data.featured %}
+    {% include "project-card.njk" %}
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

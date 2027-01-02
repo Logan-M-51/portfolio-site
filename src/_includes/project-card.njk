@@ -1,0 +1,14 @@
+<article class="card" data-project-category="{{ project.data.category or 'other' }}">
+  <p class="meta">{{ project.data.stack | join(" · ") }} · {{ project.data.year }}</p>
+  <h3><a href="{{ project.url }}">{{ project.data.shortTitle or project.data.title }}</a></h3>
+  <p>{{ project.data.summary }}</p>
+  <p class="card-links">
+    <a href="{{ project.url }}">Overview</a>
+    {% if project.data.source %}
+    <a href="{{ project.data.source }}" target="_blank" rel="noopener">Source</a>
+    {% endif %}
+    {% if project.data.pdf %}
+    <a href="{{ project.url }}{{ project.data.pdf }}" target="_blank" rel="noopener">PDF</a>
+    {% endif %}
+  </p>
+</article>

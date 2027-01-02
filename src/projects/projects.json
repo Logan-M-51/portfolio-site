@@ -1,0 +1,7 @@
+ {
+  "layout": "project.njk",
+  "tags": ["projects"],
+  "section": "projects",
+  "category": "other",
+  "permalink": "/projects/{{ page.fileSlug }}/"
+}

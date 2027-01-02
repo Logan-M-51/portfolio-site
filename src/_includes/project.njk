@@ -1,0 +1,69 @@
+---
+layout: base.njk
+---
+{% if pdf %}{% set pdfHref = page.url + pdf %}{% endif %}
+<header class="hero">
+  <p class="eyebrow"><a href="/#projects">← Back to projects</a></p>
+  <h1>{{ title }}</h1>
+  <p class="meta">
+    {{ stack | join(" · ") }} · {{ year }}{% if context %} · {{ context }}{% endif %}
+  </p>
+  <p class="lead">{{ summary }}</p>
+</header>
+
+<section aria-labelledby="overview-heading">
+  <h2 id="overview-heading">Overview</h2>
+  <div class="project-body">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    <aside class="project-sidebar" aria-label="Project details">
+      <div class="project-meta-card">
+        <dl class="project-meta-list">
+          <div>
+            <dt>Year</dt>
+            <dd>{{ year }}</dd>
+          </div>
+          {% if context %}
+          <div>
+            <dt>Context</dt>
+            <dd>{{ context }}</dd>
+          </div>
+          {% endif %}
+          {% if stack %}
+          <div>
+            <dt>Stack</dt>
+            <dd>{{ stack | join(" · ") }}</dd>
+          </div>
+          {% endif %}
+        </dl>
+
+        {% if source or pdf %}
+        <p class="card-links project-actions">
+          {% if source %}
+          <a href="{{ source }}" target="_blank" rel="noopener">Source code</a>
+          {% endif %}
+          {% if pdf %}
+          <a href="{{ pdfHref }}" target="_blank" rel="noopener">Open PDF full screen</a>
+          <a href="{{ pdfHref }}" download>Download PDF</a>
+          {% endif %}
+        </p>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+
+  {% if pdf %}
+  <object
+    class="pdf-frame"
+    data="{{ pdfHref }}#view=FitH"
+    type="application/pdf"
+  >
+    <p class="lead">
+      Inline PDF viewing isn't supported in this browser.
+      <a href="{{ pdfHref }}">Open the PDF directly</a>.
+    </p>
+  </object>
+  {% endif %}
+</section>
